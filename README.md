@@ -1,56 +1,60 @@
-# Welcome to your Expo app 👋
+# Expo Supabase Authentication App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native (Expo) application integrating Supabase Auth for user sign-up, sign-in, sign-out, persistent session restoration, and protected route groups.
 
-## Get started
+## Prerequisites
 
-1. Install dependencies
+- Node.js (LTS)
+- Expo Go on a physical device or an Android/iOS emulator
+- A Supabase project with Email/Password authentication enabled
 
+## Setup Steps
+
+1. **Clone the repository:**
+   ```bash
+   git clone <repository-url>
+   cd <project-folder>
+   ```
+2. **Install dependencies:**
    ```bash
    npm install
    ```
-
-2. Start the app
-
+3. **Configure environment variables:**
+   ```bash
+   cp .env.example .env
+   ```
+   Open `.env` and add your Supabase **Project URL** (`https://rljehbcrcinbobgcdxoy.supabase.co`) and **`anon` `public` key** to `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
+4. **Run the app:**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Supabase Project Setup Notes
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **Authentication Provider:** Email/Password provider enabled under **Authentication → Providers → Email**.
+- **Email Confirmation:** [Enabled / Disabled — update to match your Supabase dashboard setting].
+- **Session Storage:** Sessions persist across restarts via `@react-native-async-storage/async-storage` with `autoRefreshToken` managed by React Native `AppState`.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Test Accounts
 
-## Get a fresh project
+_(To be completed by Guilherme during end-to-end testing)_
 
-When you're ready, run:
+| Flow       | Email              | Password       | Expected Behaviour                              |
+| :--------- | :----------------- | :------------- | :---------------------------------------------- |
+| Valid User | `test@example.com` | `Password123!` | Signs in and persists session across app reload |
 
-```bash
-npm run reset-project
-```
+## Team Attribution List
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Jon (Supabase Setup, Security & Repo Management):**
+  - Created and configured the Supabase project (`rljehbcrcinbobgcdxoy`) with Email Auth.
+  - Implemented `lib/supabase.ts` (`SupabaseService` singleton with `AsyncStorage` persistence and `AppState` token refresh).
+  - Configured `.env`, `.env.example`, and `.gitignore` to keep credentials out of version control.
+  - Initialized repository structure, managed branches/PR merges, wrote `README.md`, and compiled the final attribution list.
+- **Simon (Session Handling & Protected Routes):**
+  - _[Add specific files, `AuthProvider`, and `(auth)` / `(app)` routing work]_
+- **Jonah (Sign-Up Screen & Validation):**
+  - _[Add specific files, Zod schema, and error/loading states]_
+- **Yassine (Sign-In Screen & Shared UI Components):**
+  - _[Add specific files, `FormInput`, `Button`, `ErrorBanner`, theme, and Zod schema]_
+- **Guilherme (Authenticated Area, Error Helper & Testing):**
+  - _[Add specific files, `getAuthErrorMessage()`, Sign-Out flow, and `TESTING.md`]_
