@@ -1,4 +1,4 @@
-const authTheme = {
+export const authTheme = {
     primary: '#1a73e8',
     error: '#d32f2f',
     errorBg: '#fdecea',
@@ -8,5 +8,3 @@ const authTheme = {
     muted: '#777',
     radius: 8,
 };
-
-export default authTheme;
