@@ -44,7 +44,7 @@ export default function SignUpScreen() {
         return showError({ field: 'email', message: EMAIL_TAKEN });
       }
 
-      if (data.session) return router.replace('/(tabs)/index'); // confirmation OFF: logged in
+      if (data.session) return router.replace('./(tabs)/index'); // confirmation OFF: logged in
       setCheckEmail(email); // confirmation ON: tell them to check their email
     } catch (err) {
       showError(mapAuthError(err)); // offline / timeout, no crash
