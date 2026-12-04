@@ -37,8 +37,6 @@ A React Native (Expo) application integrating Supabase Auth for user sign-up, si
  
 ## Test Accounts
  
-_(To be completed by Guilherme during end-to-end testing)_
- 
 | Flow       | Email              | Password       | Expected Behaviour                              |
 | :--------- | :----------------- | :------------- | :---------------------------------------------- |
 | Valid User | `test@example.com` | `Password123!` | Signs in and persists session across app reload |
@@ -46,15 +44,30 @@ _(To be completed by Guilherme during end-to-end testing)_
 ## Team Attribution List
  
 - **Jon (Supabase Setup, Security & Repo Management):**
-  - Created and configured the Supabase project with Email Auth.
-  - Implemented `lib/supabase.ts` (`SupabaseService` singleton with `AsyncStorage` persistence and `AppState` token refresh).
-  - Configured `.env`, `.env.example`, and `.gitignore` to keep credentials out of version control.
-  - Initialized repository structure, managed branches/PR merges, wrote `README.md`, and compiled the final attribution list.
+  - Created and configured the Supabase project with Email/Password Auth.
+  - Implemented `lib/supabase.ts` (`SupabaseService` singleton with `AsyncStorage` session persistence and `AppState` token refresh).
+  - Set up `.env.example` and `.gitignore` so credentials are never committed.
+  - Initialized the repository, managed branches and pull request merges.
+  - Wrote `README.md` (setup steps, Supabase notes) and compiled this attribution list.
+ 
 - **Simon (Session Handling & Protected Routes):**
-  - _[Add specific files, `AuthProvider`, and `(auth)` / `(app)` routing work]_
-- **Jonah (Sign-Up Screen & Validation):**
-  - _[Add specific files, `getAuthErrorMessage()`, Sign-Out flow, and `TESTING.md`]_
+  - Built `src/context/auth-context.tsx` (`AuthProvider` + `useAuth`): restores the Supabase session on launch with `getSession()` and listens for changes with `onAuthStateChange`.
+  - Built `src/components/loading-screen.tsx`, shown while the session is being restored.
+  - Set up `(auth)` and `(app)` route groups and protected them in `src/app/_layout.tsx` using `Stack.Protected`, so logged-out users can't reach app screens.
+  - Removed the template `(tabs)` folder replaced by the new route groups.
+ 
+- **Guilherme (Sign-Up Screen & Validation):**
+  - Built `src/app/(auth)/sign-up.tsx` with React Hook Form, using the shared `components/ui` components and linked to Sign-In.
+  - Wrote the sign-up Zod schema and password rules in `lib/validation/auth.ts` (email, password strength, confirm password).
+  - Built `PasswordChecklist` (live password rules) and `CheckEmailNotice` (shown when email confirmation is required).
+  - Handled sign-up errors (email taken, weak password, network errors) and the loading state.
+ 
 - **Yassine (Sign-In Screen & Shared UI Components):**
-  - _[Add specific files, `FormInput`, `Button`, `ErrorBanner`, theme, and Zod schema]_
-- **Guilherme (Authenticated Area, Error Helper & Testing):**
-  - _[Add specific files, Zod schema, and error/loading states]_
+  - Added `primary`, `border`, `error` and `errorBackground` colours (light and dark mode) to `src/constants/theme.ts`.
+  - Built the shared components in `src/components/ui/`: `FormInput` (React Hook Form `Controller` with Zod error display), `Button` (loading spinner, disabled while loading) and `ErrorBanner`.
+  - Built `src/app/(auth)/sign-in.tsx` with React Hook Form and a Zod schema, loading state, clear error messages, and a link to Sign-Up.
+ 
+- **Jonah (Authenticated Area, Error Helper & Testing):**
+  - Built the shared error helper `lib/auth-errors.ts` (`getAuthErrorMessage()`), turning Supabase errors into readable messages, including unconfirmed email.
+  - Built the Profile screen `src/app/(app)/index.tsx` showing the signed-in user's email, with a Sign-Out button, loading state and error handling.
+  - Tested all auth flows end-to-end, documented results in `TESTING.md`, and created the test account.
