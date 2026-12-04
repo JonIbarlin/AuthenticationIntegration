@@ -1,14 +1,12 @@
-import { Href, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { ErrorBanner } from '@/components/auth/ErrorBanner';
-import { PrimaryButton } from '@/components/auth/PrimaryButton';
+import { ErrorBanner } from '@/components/ui/ErrorBanner';
+import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { getAuthErrorMessage } from '@/lib/auth-errors';
 import { supabase } from '@/lib/supabase';
 
 
 export default function HomeScreen() {
-  const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
   const [loadingUser, setLoadingUser] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
@@ -46,7 +44,7 @@ export default function HomeScreen() {
         setError(getAuthErrorMessage(signOutError));
         return; // stay signed in, show the error, let the user retry
       }
-      router.replace('/(auth)/sign-in' as Href);
+      
     } catch (err) {
       setError(getAuthErrorMessage(err));
     } finally {
@@ -71,7 +69,7 @@ export default function HomeScreen() {
 
       <View style={styles.spacer} />
       <ErrorBanner message={error} />
-      <PrimaryButton title="Sign Out" onPress={handleSignOut} loading={signingOut} />
+      <Button title="Sign Out" onPress={handleSignOut} loading={signingOut} />
     </View>
   );
 }
