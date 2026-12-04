@@ -32,14 +32,17 @@ A React Native (Expo) application integrating Supabase Auth for user sign-up, si
 ## Supabase Project Setup Notes
  
 - **Authentication Provider:** Email/Password provider enabled under **Authentication → Providers → Email**.
-- **Email Confirmation:** [Enabled / Disabled — update to match your Supabase dashboard setting].
+- **Email Confirmation:** Enabled
 - **Session Storage:** Sessions persist across restarts via `@react-native-async-storage/async-storage` with `autoRefreshToken` managed by React Native `AppState`.
  
 ## Test Accounts
  
 | Flow       | Email              | Password       | Expected Behaviour                              |
 | :--------- | :----------------- | :------------- | :---------------------------------------------- |
-| Valid User | `test@example.com` | `Password123!` | Signs in and persists session across app reload |
+| Valid User | `tester1@example.com` | `tester1!` | Signs in and persists session across app reload |
+| Valid User | `tester2@example.com` | `tester2!` | Signs in and persists session across app reload |
+| Valid User | `tester3@example.com` | `tester3!` | Signs in and persists session across app reload |
+| Valid User | `tester4@example.com` | `tester4!` | Signs in and persists session across app reload |
  
 ## Team Attribution List
  
