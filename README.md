@@ -37,8 +37,6 @@ A React Native (Expo) application integrating Supabase Auth for user sign-up, si
  
 ## Test Accounts
  
-_(To be completed by Guilherme during end-to-end testing)_
- 
 | Flow       | Email              | Password       | Expected Behaviour                              |
 | :--------- | :----------------- | :------------- | :---------------------------------------------- |
 | Valid User | `test@example.com` | `Password123!` | Signs in and persists session across app reload |
