@@ -29,14 +29,6 @@ export function mapAuthError(error: unknown): AuthErrorResult {
         msg.includes('fetch') ) {
             return { message: NETWORK_ERROR };
     }
-    if (e?.code === 'session_expired' || e?.code === 'session_not_found') {
-        return { message: 'Your session has expired. Please sign in again.' };
-    }
 
     return { message: e?.message || 'Something went wrong. Please try again.'}
-}
-
-// Shared helper: any error in, readable string out. Use this in Sign-In and Sign-Out.
-export function getAuthErrorMessage(error: unknown): string {
-  return mapAuthError(error).message;
 }
