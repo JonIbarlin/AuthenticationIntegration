@@ -7,8 +7,8 @@ Supabase "Confirm email" setting: ON (new accounts must confirm their email befo
 
 | Account | Purpose | How created |
 |---|---|---|
-| test1@example.com | Main account for sign-in, sign-out and session tests | Supabase dashboard (Authentication → Users → Add user, Auto Confirm) |
-| test2@gmail.com | Sign-up and email confirmation flow (TC-01, TC-09, TC-10) | Sign-Up screen in the app; a real inbox is needed for the confirmation link |
+| tester1@example.com | Main account for sign-in, sign-out and session tests | Supabase dashboard (Authentication → Users → Add user, Auto Confirm) |
+| tester2@example.com | Sign-up and email confirmation flow (TC-01, TC-09, TC-10) | Sign-Up screen in the app; a real inbox is needed for the confirmation link |
 
 Passwords are in the README. They are throwaway passwords not used anywhere else.
 
