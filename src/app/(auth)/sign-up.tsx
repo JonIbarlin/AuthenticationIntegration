@@ -7,7 +7,7 @@ import { CheckEmailNotice } from '@/components/auth/CheckEmailNotice';
 import { ErrorBanner } from '@/components/auth/ErrorBanner';
 import { FormInput } from '@/components/auth/FormInput';
 import { PasswordChecklist } from '@/components/auth/PasswordChecklist';
-import { PrimaryButton } from '@/components/auth/PrimaryButton';
+import { Button } from '@/components/ui/Button';
 import { authTheme } from '@/constants/authTheme';
 import { AuthErrorResult, EMAIL_TAKEN, mapAuthError } from '@/lib/auth-errors';
 import { supabase } from '@/lib/supabase';
@@ -95,11 +95,11 @@ export default function SignUpScreen() {
           onSubmitEditing={() => handleSubmit(onSubmit)}
         />
 
-        <PrimaryButton title="Sign Up" onPress={handleSubmit(onSubmit)} loading={isSubmitting} />
+        <Button title="Sign Up" onPress={handleSubmit(onSubmit)} loading={isSubmitting} />
 
         <View style={styles.footer}>
           <Text>Already have an account? </Text>
-          {/* <Link href="/sign-in" style={styles.link}>Sign In</Link> */}
+          <Link href="/sign-in" style={styles.link}>Sign In</Link>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
