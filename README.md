@@ -39,10 +39,10 @@ A React Native (Expo) application integrating Supabase Auth for user sign-up, si
  
 | Flow       | Email              | Password       | Expected Behaviour                              |
 | :--------- | :----------------- | :------------- | :---------------------------------------------- |
-| Valid User | `tester1@example.com` | `tester1!` | Signs in and persists session across app reload |
-| Valid User | `tester2@example.com` | `tester2!` | Signs in and persists session across app reload |
-| Valid User | `tester3@example.com` | `tester3!` | Signs in and persists session across app reload |
-| Valid User | `tester4@example.com` | `tester4!` | Signs in and persists session across app reload |
+| Valid User | `tester1@example.com` | `Tester1!` | Signs in and persists session across app reload |
+| Valid User | `tester2@example.com` | `Tester2!` | Signs in and persists session across app reload |
+| Valid User | `tester3@example.com` | `Tester3!` | Signs in and persists session across app reload |
+| Valid User | `tester4@example.com` | `Tester4!` | Signs in and persists session across app reload |
  
 ## Team Attribution List
  
